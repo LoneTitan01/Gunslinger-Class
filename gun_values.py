@@ -28,6 +28,7 @@ MODULES = (
     'GunslingerClass_CL_WeaponCopiesCompat',
     'GunslingerClass_EO_WeaponCopiesCompat',
     'GunslingerClass_JWL_WeaponCopiesCompat',
+    'GunslingerClass_JWLEC_WeaponCopiesCompat',
 )
 # Later folders override earlier ones, matching game load order.
 SOURCE_FOLDERS = (
@@ -38,6 +39,7 @@ SOURCE_FOLDERS = (
     EXAMPLES / 'Act Two Expansion' / 'Public' / 'ActTwoExpansion_41ec643a-e2ad-e69d-52c2-920a6f4a98ad',
     EXAMPLES / 'Encounters Overhaul' / 'Public' / 'EncountersOverhaul',
     EXAMPLES / 'JWL Soul Smithing' / 'Public' / 'JWL_SoulSmithing',
+    EXAMPLES / 'JWL Encounters Compat' / 'Public' / 'JWL_Encounters_Compat',
 )
 STAT_FILES = ('Weapon.txt', 'Armor.txt', 'Object.txt')
 KITS = {'OBJ_GSL_AssemblyKit', 'OBJ_GSL_DisassemblyKit'}

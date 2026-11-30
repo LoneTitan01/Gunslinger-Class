@@ -961,6 +961,10 @@
         <content contentuid="h0936bce5g207bg5922g849eg0bc06b4eb2b7" version="1">Ensnaring Shot</content>
         <content contentuid="hadba3406g7441g54a9gbe52g216b05ed9c85" version="1">Fire a shot wrapped in sticky webbing. On a hit, the target makes a Strength saving throw or is Webbed for up to 10 turns. Once per short rest.</content>
         <!-- END GENERATED PREREQUISITE BASE CONVERSIONS -->
+        <!-- BEGIN GENERATED JWL ENCOUNTERS DESCRIPTIONS -->
+        <content contentuid="h7fca3763g15d0g5486ga7a2gbd437c106d31" version="1">A +2 Blunderbuss that grants Revitalizing Shot, dealing firearm and Necrotic damage and restoring 1d6 hit points.</content>
+        <content contentuid="ha121e681gbda5g55dcgb893g08bc6aee4900" version="1">A +3 Blunderbuss that grants Revitalizing Shot, dealing firearm and Necrotic damage and restoring 1d6 hit points.</content>
+        <!-- END GENERATED JWL ENCOUNTERS DESCRIPTIONS -->
         <!-- BEGIN GENERATED MOD WEAPON CONVERSIONS -->
         <content contentuid="ha6e95f57g8973g527egadbagb542079dbc7b" version="1">Trickster Dagger Flintlock</content>
         <content contentuid="h09ab531cg12c4g502cg92f3g7caab2dd0627" version="1">Once per short rest, when a melee attack damages you, gain Mirror Image for 3 turns. Holds one extra round.</content>

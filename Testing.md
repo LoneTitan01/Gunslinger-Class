@@ -59,6 +59,13 @@ Load each add-on after GunslingerClass and its source mod. For every item below,
 - [ ] **Ebonbone Scepter Musket:** grants Cone of Cold once per long rest, and Elemental Affinity boosts Cold spell damage.
 - [ ] **Woe (Skull Lord variant) Musket:** shots deal +1d10 Necrotic damage and apply Decompose for 4 turns. *Decompose comes from Utut's Core Library; check it is applied rather than silently missing.*
 
+### JWL Encounters Compat add-on
+
+- [ ] **Encounters Overhaul tiers:** an upgraded Sickle of BOOOAL (+1 to +3), Revitalizing Warpick (+2, +3) and Ebonbone Scepter (+2, +3) each assemble into the matching firearm, and disassembly returns the same upgraded weapon.
+- [ ] **Hoppy Blunderbuss:** the +2 and +3 versions show their own enchantment in the description.
+- [ ] **Act Two Expansion tiers:** an upgraded Trickster Dagger Flintlock is Legendary +3, keeps Mirror Image and its extra round, and disassembles to the upgraded dagger.
+- [ ] **Vanilla copies:** an Encounters Overhaul Slicing Shortsword upgraded into JWL's weapon assembles through the JWL Soul Smithing add-on.
+
 ### Act Two Expansion add-on
 
 - [ ] **Assembly round trip:** at least one Flintlock, one Musket and one Blunderbuss conversion assembles and disassembles back to the exact Act Two Expansion weapon.

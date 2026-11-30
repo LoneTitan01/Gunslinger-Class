@@ -197,6 +197,7 @@ class StagingResourceTests(unittest.TestCase):
             'GunslingerClass_CL_WeaponCopiesCompat.pak',
             'GunslingerClass_EO_WeaponCopiesCompat.pak',
             'GunslingerClass_JWL_WeaponCopiesCompat.pak',
+            'GunslingerClass_JWLEC_WeaponCopiesCompat.pak',
         }
         self.assertEqual({name for _, name in packages}, expected_names)
         self.assertTrue(unconverted)
