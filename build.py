@@ -6,12 +6,13 @@ Weapon_Compat_Staging/GunslingerClass_ATE_WeaponCopiesCompat  -> Packages/Gunsli
 Weapon_Compat_Staging/GunslingerClass_CL_WeaponCopiesCompat   -> Packages/GunslingerClass_CL_WeaponCopiesCompat.pak
 Weapon_Compat_Staging/GunslingerClass_EO_WeaponCopiesCompat   -> Packages/GunslingerClass_EO_WeaponCopiesCompat.pak
 Weapon_Compat_Staging/GunslingerClass_JWL_WeaponCopiesCompat  -> Packages/GunslingerClass_JWL_WeaponCopiesCompat.pak
+Weapon_Compat_Staging/GunslingerClass_JWLEC_WeaponCopiesCompat -> Packages/GunslingerClass_JWLEC_WeaponCopiesCompat.pak
 
 Usage:
     python build.py [--divine PATH_TO_Divine.exe | --no-divine] [--no-pack] [--skip-validation] [--no-weapon-compat]
 
 Compatibility add-ons for Act Two Expansion, Community Library, Encounters
-Overhaul, and JWL Soul Smithing are staged and built as well by default. Use --no-weapon-compat to omit them.
+Overhaul, JWL Soul Smithing, and JWL Encounters Compat are staged and built as well by default. Use --no-weapon-compat to omit them.
 
 By default Divine.exe is found through the divine setting in build.yaml
 (override with --divine): localization is converted to .loca, Content banks, root

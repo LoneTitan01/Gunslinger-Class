@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 
 from validate_stats import read_stats
 from generate_jwl_compat import load_tiers
+from generate_jwlec_compat import MODULE as JWLEC_MODULE, load_tiers as load_jwlec_tiers
 from generate_mod_weapon_compat import MODS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,7 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
             'GunslingerClass_JWL_WeaponCopiesCompat': {
                 tier.source: tier.parent for tier in load_tiers()
             },
+            JWLEC_MODULE: {tier.source: tier.parent for tier in load_jwlec_tiers()},
         }
         for mod in MODS:
             expected.setdefault(mod.folder, {}).update({
@@ -78,6 +80,13 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
             if node.find("attribute[@id='Name']") is not None
             and node.find("attribute[@id='ParentTemplateId']") is not None
         }
+        # Firearm stats and recipes from every module; JWL Encounters tiers extend other add-ons.
+        parent_stats, parent_recipes = dict(main_stats), dict(original)
+        for module in modules:
+            if module.name != JWLEC_MODULE:
+                generated = SOURCE / 'Public' / module.name / 'Stats' / 'Generated'
+                parent_stats.update(read_stats([generated / 'Data' / 'Weapon.txt']))
+                parent_recipes.update(combinations(generated / 'ItemCombos.txt'))
         all_ids = set(main_stats)
         all_templates = set(original_templates)
         all_recipes = set(original)
@@ -108,14 +117,17 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
                         kind = re.fullmatch(r'WPN_GSL_(Flintlock|Musket|Blunderbuss)_.+', name)
                         self.assertIsNotNone(kind, 'Runtime firearm registration requires the standard prefix')
                         base = f'WPN_GSL_{kind[1]}'
-                        self.assertIn(weapon.parent, main_stats)
+                        extends_addons = module.name == JWLEC_MODULE
+                        parents = parent_stats if extends_addons else main_stats
+                        source_recipes = parent_recipes if extends_addons else original
+                        self.assertIn(weapon.parent, parents)
                         self.assertEqual(weapon.kind, 'Weapon')
                         # Mod-original firearms are built on the base firearm, like main conversions.
                         built = weapon.parent == base
                         if built:
                             self.assertTrue({'Rarity', 'DefaultBoosts', 'DisplayName', 'Description'} <= set(weapon.fields))
                             self.assertNotEqual(weapon.fields['Rarity'], 'Legendary')
-                        elif module.name != 'GunslingerClass_JWL_WeaponCopiesCompat':
+                        elif module.name not in {'GunslingerClass_JWL_WeaponCopiesCompat', JWLEC_MODULE}:
                             self.assertEqual(set(weapon.fields), {'RootTemplate'})
                         else:
                             self.assertIn('Rarity', weapon.fields)
@@ -129,7 +141,7 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
                         self.assertEqual(by_stat[name]['Type'], 'item')
                         self.assertEqual(
                             by_stat[name]['ParentTemplateId'],
-                            main_template_parents[base] if built else main_stats[weapon.parent].fields['RootTemplate'],
+                            main_template_parents[base] if built else parents[weapon.parent].fields['RootTemplate'],
                         )
                         assembly_results = [
                             (key, value) for key, value in recipes.items()
@@ -151,10 +163,10 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
                         self.assertEqual(result['PreviewStatsID'], name)
                         if not built:
                             original_result = next(
-                                key for key, value in original.items()
+                                key for key, value in source_recipes.items()
                                 if value.get('Result 1') == weapon.parent
                             )
-                            original_assembly = original[original_result.removesuffix('_1')]
+                            original_assembly = source_recipes[original_result.removesuffix('_1')]
                             self.assertEqual(original_assembly['Object 3'], base)
                             self.assertNotEqual(assembly['Object 2'], original_assembly['Object 2'])
                         disassemblies = [
@@ -201,7 +213,7 @@ class WeaponCopyCompatibilityTests(unittest.TestCase):
 
         expected = schema(SOURCE / 'Mods' / 'GunslingerClass_5eSpellsCompat' / 'meta.lsx')
         metas = sorted((SOURCE / 'Mods').glob('*_WeaponCopiesCompat/meta.lsx'))
-        self.assertEqual(len(metas), 4)
+        self.assertEqual(len(metas), 5)
         for meta in metas:
             with self.subTest(meta=meta.parent.name):
                 self.assertEqual(schema(meta), expected)
