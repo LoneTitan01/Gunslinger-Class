@@ -787,6 +787,10 @@
         <content contentuid="h3000008eg0000g4000g8000g000000000002" version="1">Bless your blunderbuss. Until the end of the turn, its shots Turn Undead targets they damage for 3 turns. Once per short rest.</content>
         <content contentuid="h3000008fg0000g4000g8000g000000000001" version="1">Returning Rounds</content>
         <content contentuid="h3000008fg0000g4000g8000g000000000002" version="1">The weapon's returning enchantment lets this firearm hold one extra round. Each Tinkerer capacity modification also adds one extra round.</content>
+        <content contentuid="h30000090g0000g4000g8000g000000000001" version="1">Rebuild Firearm</content>
+        <content contentuid="h30000090g0000g4000g8000g000000000002" version="1">Spend a Gunsmithing Charge to strip down and rebuild an equipped firearm. It clears a misfire, or restores a broken firearm, with no check needed.</content>
+        <content contentuid="h30000090g0000g4000g8000g000000000003" version="1">Rebuild Firearm: Main Hand</content>
+        <content contentuid="h30000090g0000g4000g8000g000000000004" version="1">Rebuild Firearm: Off Hand</content>
         <content contentuid="h30000077g0000g4000g8000g000000000001" version="1">Ravengard's Scourger Blunderbuss</content>
         <content contentuid="h30000077g0000g4000g8000g000000000002" version="1">A +2 Blunderbuss that can cast Commander's Strike to direct an ally to make a weapon attack as a reaction.</content>
         <content contentuid="h30000077g0000g4000g8000g000000000003" version="1">The Long Arm of the Gur Blunderbuss</content>

@@ -414,7 +414,7 @@ At level 3, Gunslingers choose two grit abilities, then choose one additional ab
 | 5 | Gain 5 + Constitution modifier HP | Choose 1 | 3 |
 | 6 | Gain 5 + Constitution modifier HP; **Second Attack**; **Expertise** (1 skill) | - | 3 |
 | 7 | Gain 5 + Constitution modifier HP | - | 4 |
-| 8 | Gain 5 + Constitution modifier HP | - | 4 | Feat |
+| 8 | Gain 5 + Constitution modifier HP; **Rebuild Firearm** | - | 4 | Feat |
 | 9 | Gain 5 + Constitution modifier HP | Choose 1 | 4 |
 | 10 | Gain 5 + Constitution modifier HP; **Master Tinkerer** | - | 4 |
 | 11 | Gain 5 + Constitution modifier HP | - | 5 |
@@ -433,6 +433,8 @@ At level 3, Gunslingers choose two grit abilities, then choose one additional ab
 **Expertise (level 6):** choose one skill you're proficient in and double your proficiency bonus for it.
 
 **Tinkerer (level 4):** as an action (no grit cost), modify an equipped firearm. Choose one: double its base ammunition capacity; add 1d4 to its damage rolls; or increase its range (Flintlock +20 feet, Blunderbuss +10 feet, or Musket +40 feet). Each firearm tracks its modifications separately, so a main-hand and offhand Flintlock can be modified independently. Modifications persist through long rests until replaced or removed. A new modification replaces the previous one on that firearm. **Remove Modification**, available for either hand, costs an action and clears all Tinkerer upgrades on the selected firearm without repairing it; any ammunition above its restored base capacity is discarded.
+
+**Rebuild Firearm (level 8):** as an action, spend a Gunsmithing Charge to rebuild an equipped firearm (main hand or off hand). It clears a misfire or restores a broken firearm, including one broken by Double Load, with no check. It can only be used on a misfired or broken gun.
 
 **Master Tinkerer (level 10):** each firearm can hold two Tinkerer modifications at once. Applying a third replaces the oldest. Applying the same modification again grants its Tinker Master tier: Ammo triples base capacity, Damage adds 2d4 to its damage rolls instead of 1d4, and Range doubles that firearm's normal Tinkerer range bonus.
 
@@ -514,7 +516,7 @@ The Marksman specializes in accurate, high-range attacks that deal heavy damage.
 | 5 | Choose 1 shared grit ability | — |
 | 6 | **Second Attack**; **Expertise** (1 skill) | — |
 | 7 | — | **Long Shot:** Once per turn, deal additional damage based on the distance to your target (see range damage table below). |
-| 8 | — | — |
+| 8 | **Rebuild Firearm** | — |
 | 9 | Choose 1 shared grit ability | — |
 | 10 | **Master Tinkerer** | — |
 | 11 | — | **Stable Shot:** Without spending an action, sacrifice 20 feet of movement to gain Advantage on your next firearm attack. |
@@ -582,7 +584,7 @@ The Arcane Gunsman combines firearms and magic. It can imbue shots with magical 
 | 5 | Choose 1 shared grit ability | — |
 | 6 | **Second Attack**; **Expertise** (1 skill) | — |
 | 7 | — | **Improved Infused Rounds:** Damage increases to 2d4 and Force is added to the element choices. **Arcane Reload:** Bonus action, concentration; your main-hand firearm reloads one bullet at the start of each of your turns. |
-| 8 | — | — |
+| 8 | **Rebuild Firearm** | — |
 | 9 | Choose 1 shared grit ability | — |
 | 10 | **Master Tinkerer** | — |
 | 11 | — | **Mastered Infused Rounds:** Damage increases to 3d4; add Radiant and Necrotic choices. **Smart Shooting:** Add your Intelligence modifier to firearm attack and damage rolls. |
@@ -720,6 +722,7 @@ This mod is implemented entirely through BG3's stats/.lsx data format (no custom
 - Merciless Shot, Rapid Shot, Double Load, and Fanning Fire execute weapon attacks directly, rather than spending an action on a buff followed by a second attack. Linked menus expose tiered abilities (Merciless/Bite/Fanning/Violent Shot). Single-cost shots (Rapid Shot, Double Load, Disarming, Winging, Forceful, Bullying, Dazing, Final Judgement) are one hotbar spell each, not a group; like Merciless Shot's options they work with any equipped firearm and spend that firearm's bullet(s).
 - Each firearm's basic attack is granted once, through the weapon passive's AttackSpellOverride (replacing the vanilla ranged attack). Weapons no longer also UnlockSpell it, which had shown the attack twice (one copy using the class casting ability). The attack therefore isn't listed on the weapon tooltip. Line 'em Up uses half weapon damage on every non-allied creature, quarter damage on a successful Dexterity save.
 - Tinkerer has eight choices: capacity/damage/range/remove modification for primary or secondary firearms, each costing an action and no grit. The server stores up to one upgrade per physical gun before level 10 or two with Master Tinkerer, including repeated upgrades of the same type. A third upgrade replaces the oldest. Upgrades persist through long rests, which still repair firearms and refill their upgraded ammunition capacity. Remove Modification clears all upgrades on the selected gun, removes its wielder-side bonuses, and clamps ammunition to base capacity. Saves that stored the older single-modification format are migrated automatically. Each choice only puts a hidden, transient `GSL_TINKER_<HAND>_<MODE>` marker on the selected gun with `ApplyEquipmentStatus`; the server's `StatusApplied` handler turns it into a change to that gun's record (Tinkerer choices are container sub-spells, so their cast events can't be matched by spell name). Each active upgrade shows as an enchantment-style status (Tinkered: Capacity/Damage/Range or Tinker Master: Ammo/Damage/Range) on the gun's tooltip, even when unequipped; the server is the only writer of those statuses and reconciles them with its per-gun record, so stale statuses from older versions are cleared on the next refresh. Damage uses the item-side `WeaponDamage(1d4,Piercing)` boost (or `WeaponDamage(2d4,Piercing)` for Master Damage), preserving the weapon's existing damage and other bonuses; capacity and range are applied to the wielder while the gun is equipped. Capacity increases do not conjure bullets; reload to fill the new space.
+- Rebuild Firearm (`GSL_RebuildUnlock`, level 8) unlocks the `Shout_GSL_Rebuild` class-action container with one option per hand (`Shout_GSL_Rebuild_Main`/`_Off`), each costing an action and one `GunslingerCraftCharges`. Like Tinkerer, each option only puts a hidden, transient `GSL_REBUILD_<HAND>` marker on the selected gun with `ApplyEquipmentStatus`; the server's `StatusApplied` handler clears both Misfired and Broken on that gun's record (`Rules.Rebuild`) and refreshes its wielder.
 - Repair uses one equipment-granted container per hand (`Shout_GSL_Repair_Main`/`_Off`). Base firearms grant it through equipment boosts; the server's stats-load pass also adds it to every fused firearm, preserving overridden equipment actions and bonuses without duplicating Repair. Both the menu and its options check that hand's physical gun for Misfired and absence of Broken. Rapid Repair additionally requires `GSL_RapidRepairUnlock`. Legacy item-side menu statuses are removed on refresh. DCs are fixed (Repair 15, Rapid Repair 18) instead of scaling with rarity, which would have needed a separate spell per rarity and hand. A failed check still spends the costs.
 - Fanning Fire uses 2/3/4 target selections, matching ammunition costs and -2/-3/-4 attack penalties. The penalty is a `RollBonus(RangedWeaponAttack,-N)` on the Fanning Fire passive, gated by `SpellId(...)` (the vanilla Agonizing Blast pattern), so it is part of the roll and the hit-chance preview rather than a status applied around the cast. Shots require enough loaded ammunition for the entire volley: even a capacity-modified Musket holds only three bullets.
 - Shot in the Dark grants native 18-metre darkvision and blindness-group immunity for 10 turns (attacking no longer ends it). Whether this suppresses an already-active Blind status exactly as the design intends still needs an in-game check.

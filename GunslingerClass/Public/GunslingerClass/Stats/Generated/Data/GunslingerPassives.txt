@@ -168,6 +168,13 @@ data "DisplayName" "hc29dc490gb036g5e94g88d9g2fd21e9adb3b;1"
 data "Description" "h390f2026gce29g565dga887g67ac46d9781d;1"
 data "Boosts" "UnlockSpell(Shout_GSL_Tinkerer)"
 
+new entry "GSL_RebuildUnlock"
+type "PassiveData"
+data "Icon" "GSL_Craft"
+data "DisplayName" "h30000090g0000g4000g8000g000000000001;1"
+data "Description" "h30000090g0000g4000g8000g000000000002;1"
+data "Boosts" "UnlockSpell(Shout_GSL_Rebuild)"
+
 new entry "GSL_MasterTinkerer"
 type "PassiveData"
 data "Icon" "GSL_Tinkerer"

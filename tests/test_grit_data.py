@@ -1051,6 +1051,33 @@ class GritDataTests(unittest.TestCase):
         lists = ET.parse(PUBLIC / 'Lists' / 'PassiveLists.lsx').findall('.//attribute[@id="Passives"]')
         self.assertFalse(any('GSL_TinkererUnlock' in a.get('value', '') for a in lists))
 
+    def test_rebuild_firearm_is_a_level_eight_feature_spending_a_gunsmithing_charge(self) -> None:
+        rows = []
+        for node in ET.parse(PUBLIC / 'Progressions' / 'Progressions.lsx').findall('.//node[@id="Progression"]'):
+            rows.append({a.get('id'): a.get('value', '') for a in node.findall('attribute')})
+        levels = {p: (r['Name'], r['Level']) for r in rows for p in r.get('PassivesAdded', '').split(';') if p}
+        self.assertEqual(levels['GSL_RebuildUnlock'], ('Gunslinger', '8'))
+        self.assertEqual(self.fields('GSL_RebuildUnlock')['Boosts'], 'UnlockSpell(Shout_GSL_Rebuild)')
+        parent = self.fields('Shout_GSL_Rebuild')
+        self.assertIn('IsLinkedSpellContainer', parent['SpellFlags'])
+        self.assertEqual(parent['ContainerSpells'], 'Shout_GSL_Rebuild_Main;Shout_GSL_Rebuild_Off')
+        for hand in ('Main', 'Off'):
+            slot = 'RangedMainHand' if hand == 'Main' else 'RangedOffHand'
+            fields = self.fields(f'Shout_GSL_Rebuild_{hand}')
+            with self.subTest(hand=hand):
+                self.assertEqual(fields['SpellContainerID'], 'Shout_GSL_Rebuild')
+                self.assertEqual(fields['SpellFlags'], '')
+                self.assertEqual(fields['UseCosts'], 'ActionPoint:1;GunslingerCraftCharges:1')
+                self.assertEqual(fields['TooltipUseCosts'], 'ActionPoint:1;GunslingerCraftCharges:1')
+                self.assertNotIn('SpellRoll', {k for k, v in fields.items() if v})
+                # Usable on a misfired or a broken gun, unlike Repair.
+                self.assertEqual(fields['RequirementConditions'],
+                                 f"HasStatus('GSL_FIREARM_ITEM_MISFIRED',GetItemInEquipmentSlot(EquipmentSlot.{slot},context.Source)) or "
+                                 f"HasStatus('GSL_FIREARM_ITEM_DESTROYED',GetItemInEquipmentSlot(EquipmentSlot.{slot},context.Source))")
+                self.assertEqual(fields['SpellProperties'],
+                                 f'ApplyEquipmentStatus({slot},GSL_REBUILD_{hand.upper()},100,1)')
+                self.assertEqual(fields['SpellStyleGroup'], 'Class')
+
     def test_misfire_is_a_to_hit_penalty_not_a_firing_lock(self) -> None:
         for trigger in ('GSL_MISFIRE', 'GSL_DOUBLE_LOAD_BROKEN'):
             fields = self.fields(trigger)

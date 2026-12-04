@@ -989,6 +989,16 @@ assert(entities.longarm.Weapon.WeaponRange == musketRange, "Longarm range leaves
 inventory.carol["Ranged Main Weapon"] = "longarm"
 fire("Equipped", "after", "longarm", "carol")
 ticks()
+-- Ricochets keep bouncing after a critical miss and re-roll the misfire passive; only the first counts.
+for action, spell in pairs({[68] = "Projectile_ArrowOfRicochet", [69] = "Projectile_GSL_RicochetShot"}) do
+    fire("UsingSpell", "before", "carol", spell, "", "", action)
+    for _ = 1, 3 do fire("StatusApplied", "after", "carol", "GSL_MISFIRE", "carol", action) end
+    fire("CastedSpell", "after", "carol", spell, "", "", action)
+    fire("StatusApplied", "after", "carol", "GSL_MISFIRE", "carol", action)
+    local state = variables.Firearms.weapons.longarm
+    assert(state.misfire and not state.broken, spell .. "'s ricochets must not break a working gun")
+    state.misfire = false
+end
 fire("UsingSpell", "before", "carol", "Projectile_GSL_DoubleLoad", "", "", 70)
 assert(Osi.HasActiveStatus("carol", "GSL_DOUBLE_LOAD") == 1, "Double Load's misfire passive must be active before the roll")
 fire("StatusApplied", "after", "carol", "GSL_MISFIRE", "carol", 70)
@@ -997,6 +1007,19 @@ assert(variables.Firearms.weapons.longarm.broken, "A Double Load critical miss m
 assert(Osi.HasActiveStatus("carol", "GSL_FIREARM_MAIN_DESTROYED") == 0, "Double Load must not mark the character Broken")
 assert(Osi.HasActiveStatus("carol", "GSL_FIREARM_MAIN_MISFIRED") == 0)
 assert(Osi.HasActiveStatus("carol", "GSL_DOUBLE_LOAD") == 0)
+-- Rebuild Firearm (level 8) marks the chosen gun, and the server restores even a broken gun.
+Osi.ApplyStatus("longarm", "GSL_REBUILD_MAIN", 1, 1, "carol")
+fire("StatusApplied", "after", "longarm", "GSL_REBUILD_MAIN", "carol", 71)
+assert(Osi.HasActiveStatus("longarm", "GSL_REBUILD_MAIN") == 0, "Rebuild markers must not linger on the gun")
+assert(not variables.Firearms.weapons.longarm.broken and not variables.Firearms.weapons.longarm.misfire,
+    "Rebuild Firearm must restore a broken gun")
+assert(Osi.HasActiveStatus("longarm", "GSL_FIREARM_ITEM_DESTROYED") == 0 and
+    Osi.HasActiveStatus("longarm", "GSL_FIREARM_ITEM_MISFIRED") == 0)
+assert(Osi.HasActiveStatus("carol", "GSL_FIREARM_MAIN_DISABLED") == 0, "A rebuilt gun must fire again")
+variables.Firearms.weapons.longarm.misfire = true
+Osi.ApplyStatus("longarm", "GSL_REBUILD_MAIN", 1, 1, "carol")
+fire("StatusApplied", "after", "longarm", "GSL_REBUILD_MAIN", "carol", 72)
+assert(not variables.Firearms.weapons.longarm.misfire, "Rebuild Firearm must clear a misfire")
 local musketAmmo = entities.carol.ActionResources.Resources[rules.Firearms.Musket.resource]
 entities.carol.ActionResources.Resources[rules.Firearms.Musket.resource] = nil
 assert(not pcall(fire, "TurnStarted", "after", "carol"), "A missing ammo resource must still raise")
