@@ -8,6 +8,8 @@ local templates = {
 }
 local slots = {Main = "Ranged Main Weapon", Off = "Ranged Offhand Weapon"}
 local casts = {}
+-- Per character, during a ricochet shot: the hands whose misfire the shot already counted.
+local ricochetMisfires = {}
 local refreshing = {}
 local pendingRefresh = {}
 local refreshRetries = {}
@@ -596,6 +598,10 @@ Ext.Osiris.RegisterListener("UsingSpell", 5, "before", function(character, spell
     if Osi.HasActiveStatus(character, "GSL_HOT_STREAK_ADVANCED") == 1 then
         Osi.RemoveStatus(character, "GSL_HOT_STREAK_ADVANCED")
     end
+    -- Ricochets (Ricochet Shot, Arrow of Ricochet) keep bouncing after a critical miss, and each bounce
+    -- re-rolls the misfire passive. Only the first critical miss of the shot counts against the gun, until
+    -- the character's next attack starts.
+    ricochetMisfires[character] = spell:lower():find("ricochet", 1, true) and {} or nil
     if not spell:find("GSL_", 1, true) then return end
     if not textKeyGunshots then playGunshot(character, spell) end
     refresh(character, false)
@@ -731,6 +737,22 @@ local function tinker(item, marker, causee)
     refresh(wielder, true)
 end
 
+-- Rebuild Firearm is a container sub-spell like Tinkerer, so it marks the chosen gun the same way.
+local function rebuild(item, marker, causee)
+    local hand = Rules.ParseRebuildStatus(marker)
+    Osi.RemoveStatus(item, marker)
+    item = itemId(item)
+    local kind = firearmKind(item)
+    assert(kind, "Rebuild Firearm marked an object that is not a firearm: " .. tostring(Osi.GetTemplate(item)))
+    local wielder = causee
+    if not wielder or equipped(wielder, hand) ~= item then wielder = Osi.GetInventoryOwner(item) end
+    assert(wielder and equipped(wielder, hand) == item, "Rebuild Firearm marked a firearm its wielder does not hold in that hand")
+    local data = database()
+    Rules.Rebuild(itemState(data, item, kind))
+    save(data)
+    refresh(wielder, false)
+end
+
 -- Gives the crafter the firearm's upgrade notes the first time they craft that firearm.
 local function giveCraftNote(character, marker)
     local note = Rules.CraftNotes[marker]
@@ -749,6 +771,8 @@ end
 Ext.Osiris.RegisterListener("StatusApplied", 4, "after", function(character, applied, causee, action)
     if Rules.ParseTinkererStatus(applied) then
         tinker(character, applied, causee)
+    elseif Rules.ParseRebuildStatus(applied) then
+        rebuild(character, applied, causee)
     elseif Rules.CraftTemplates[applied] then
         Osi.RemoveStatus(character, applied)
         Osi.TemplateAddTo(Rules.CraftTemplates[applied], character, 1, 1)
@@ -767,6 +791,11 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "after", function(character, app
         if cast and (cast.action ~= action or cast.itemHand ~= hand) then cast = nil end
         local item = cast and cast.item or equipped(character, hand)
         Osi.RemoveStatus(character, applied)
+        local ricochet = ricochetMisfires[character]
+        if ricochet then
+            if ricochet[hand] then return end
+            ricochet[hand] = true
+        end
         -- Any critical miss during Double Load breaks the gun, even if only the ordinary misfire passive fired.
         misfireItem(character, item, applied == "GSL_DOUBLE_LOAD_BROKEN" or
             (cast ~= nil and cast.spell == "Projectile_GSL_DoubleLoad"))

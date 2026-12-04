@@ -117,6 +117,18 @@ function Rules.Repair(state)
     return true
 end
 
+-- Rebuild Firearm (level 8) spends a Gunsmithing Charge to clear a misfire or restore a broken gun.
+function Rules.Rebuild(state)
+    state.misfire = false
+    state.broken = false
+end
+
+-- Returns the hand ("Main" or "Off") a Rebuild Firearm marker names, or nil.
+function Rules.ParseRebuildStatus(status)
+    local hand = status:match("^GSL_REBUILD_(%u+)$")
+    return tinkerHands[hand]
+end
+
 function Rules.ViolentMisfire(tier, roll)
     return roll <= tier
 end

@@ -687,6 +687,17 @@ type "StatusData"
 using "GSL_TINKER_MAIN_CAPACITY"
 data "StackId" "GSL_TINKER_OFF_REMOVE"
 
+new entry "GSL_REBUILD_MAIN"
+type "StatusData"
+using "GSL_TINKER_MAIN_CAPACITY"
+data "StackId" "GSL_REBUILD_MAIN"
+data "Icon" "GSL_Craft"
+
+new entry "GSL_REBUILD_OFF"
+type "StatusData"
+using "GSL_REBUILD_MAIN"
+data "StackId" "GSL_REBUILD_OFF"
+
 new entry "GSL_CRAFT_FLINTLOCK"
 type "StatusData"
 using "GSL_LASTWORD_CD"
