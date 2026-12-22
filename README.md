@@ -6,6 +6,7 @@ This is a mod for Baldur's Gate 3 implementing a Gunslinger class, the ability t
 - **Required:** [BG3 Script Extender](https://github.com/Norbyte/bg3se/releases), version 29 or newer. Persistent firearm modifications, misfire/broken state, per-hand Repair menus, volley cleanup, Violent Shot/Double or Nothing/Roll the Bones rolls, Cheat Death's Odds refunds, and Last Word's post-damage counterattack use server-side Lua. Fortune's owned-row indicator uses the v29 Noesis wrapper API. Install the extender through BG3 Mod Manager before enabling this version.
 - **Required for Assembly/Disassembly Kits:** JWL Crafting Framework. The kits use its item-combination interface; firearms and the rest of the class can be used without it.
 - **Optional:** [5e Spells](https://www.nexusmods.com/baldursgate3/mods/125), for the Arcane Gunsman spell options marked as coming from that mod.
+- **Optional:** `GunslingerClass_DiscordantInstrumentsCompat.pak`, for JWL Discordant Instruments. Gunslinger levels count with Ranger levels toward the Efficient, Chaos, and Dimensional Quiver bonuses, and Dimensional Quiver's extra projectile also applies to Gunslinger main-hand firearm attacks (no extra bullet is spent). Load it after GunslingerClass and JWL Discordant Instruments.
 
 ## Modding Wiki
 

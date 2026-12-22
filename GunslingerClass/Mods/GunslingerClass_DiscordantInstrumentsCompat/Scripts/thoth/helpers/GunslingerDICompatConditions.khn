@@ -1,0 +1,16 @@
+-- Gunslinger Class x JWL Discordant Instruments: replaces ClassLevelHigherOrEqualThan(level, 'Ranger') in the
+-- quiver passives, so Gunslinger levels count alongside Ranger levels toward the same threshold.
+function GunslingerRangerLevelAtLeast(level, entity)
+    local entity = entity or context.Source
+    return ConditionResult(entity.GetClassLevel('Ranger') + entity.GetClassLevel('Gunslinger') >= level)
+end
+
+-- Gunslinger Class x JWL Discordant Instruments: the vanilla ranged main-hand attack plus the Gunslinger main-hand
+-- firearm attacks that replace it (AttackSpellOverride in GunslingerPassives.txt), for Dimensional Quiver's
+-- extra projectile.
+function GunslingerExtraProjectileAttack()
+    return SpellId('Projectile_MainHandAttack')
+    | SpellId('GSL_MainHand_Flintlock_attack')
+    | SpellId('GSL_MainHand_Blunderbuss_attack')
+    | SpellId('GSL_MainHand_Musket_attack')
+end

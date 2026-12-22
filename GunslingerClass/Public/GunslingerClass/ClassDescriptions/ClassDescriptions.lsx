@@ -24,6 +24,12 @@
                     <attribute id="SpellCastingAbility" type="uint8" value="0"/>
                     <attribute id="SubclassTitle" type="TranslatedString" handle="h997cc641g4d65g559fgb8c4g6e4ac4ddcd8c" version="1"/>
                     <attribute id="UUID" type="guid" value="799af9fb-7ff1-4a4f-a9b3-041a16dbee0c"/>
+                    <children>
+                        <!-- RANGER class tag: dialogue checks and JWL Coffers / Discordant Instruments item compatibility -->
+                        <node id="Tags">
+                            <attribute id="Object" type="guid" value="37a733c1-a862-4157-b92a-9cff46232c6a"/>
+                        </node>
+                    </children>
                 </node>
                 <node id="ClassDescription">
                     <attribute id="Description" type="TranslatedString" handle="h8b16777ege486g53ecg8ccfge41d591d2882" version="1"/>
