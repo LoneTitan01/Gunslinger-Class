@@ -965,6 +965,10 @@
         <content contentuid="h0936bce5g207bg5922g849eg0bc06b4eb2b7" version="1">Ensnaring Shot</content>
         <content contentuid="hadba3406g7441g54a9gbe52g216b05ed9c85" version="1">Fire a shot wrapped in sticky webbing. On a hit, the target makes a Strength saving throw or is Webbed for up to 10 turns. Once per short rest.</content>
         <!-- END GENERATED PREREQUISITE BASE CONVERSIONS -->
+        <!-- JWL Discordant Instruments compatibility (GunslingerClass_DiscordantInstrumentsCompat) -->
+        <content contentuid="hfa68f3efgcadfg4675ga27cg6cd01f469ec0" version="1">Receive a +[1] bonus to &lt;LSTag Tooltip="RangedWeaponAttack"&gt;ranged weapon attack&lt;/LSTag&gt; rolls. If the wielder has at least [2] combined levels in the &lt;i&gt;Ranger&lt;/i&gt; and &lt;i&gt;Gunslinger&lt;/i&gt; classes, the bonus increases to +[3].</content>
+        <content contentuid="h06fe9232g010eg486egaf9dg82688fb24ee7" version="1">Receive a +[1] bonus to &lt;LSTag Tooltip="RangedWeaponAttack"&gt;ranged weapon attack&lt;/LSTag&gt; and damage rolls. If the wielder has at least [2] combined levels in the &lt;i&gt;Ranger&lt;/i&gt; and &lt;i&gt;Gunslinger&lt;/i&gt; classes, the bonus increases to +[3].</content>
+        <content contentuid="h78d3ce92gafbdg48adg9f29gcb4455f29103" version="1">&lt;LSTag Type="Spell" Tooltip="Projectile_MainHandAttack"&gt;Ranged Attack&lt;/LSTag&gt; and Gunslinger main-hand firearm attacks can fire an additional projectile.</content>
         <!-- BEGIN GENERATED JWL ENCOUNTERS DESCRIPTIONS -->
         <content contentuid="h7fca3763g15d0g5486ga7a2gbd437c106d31" version="1">A +2 Blunderbuss that grants Revitalizing Shot, dealing firearm and Necrotic damage and restoring 1d6 hit points.</content>
         <content contentuid="ha121e681gbda5g55dcgb893g08bc6aee4900" version="1">A +3 Blunderbuss that grants Revitalizing Shot, dealing firearm and Necrotic damage and restoring 1d6 hit points.</content>

@@ -2,6 +2,7 @@
 
 Main_Staging                                                  -> Packages/GunslingerClass.pak
 5e_Compat_Staging                                             -> Packages/GunslingerClass_5eSpellsCompat.pak
+DI_Compat_Staging                                             -> Packages/GunslingerClass_DiscordantInstrumentsCompat.pak
 Weapon_Compat_Staging/GunslingerClass_ATE_WeaponCopiesCompat  -> Packages/GunslingerClass_ATE_WeaponCopiesCompat.pak
 Weapon_Compat_Staging/GunslingerClass_CL_WeaponCopiesCompat   -> Packages/GunslingerClass_CL_WeaponCopiesCompat.pak
 Weapon_Compat_Staging/GunslingerClass_EO_WeaponCopiesCompat   -> Packages/GunslingerClass_EO_WeaponCopiesCompat.pak
@@ -34,12 +35,14 @@ repo_root = Path(__file__).resolve().parent
 source_root = repo_root / 'GunslingerClass'
 main_staging = repo_root / 'Main_Staging'
 compat_staging = repo_root / '5e_Compat_Staging'
+di_compat_staging = repo_root / 'DI_Compat_Staging'
 weapon_compat_staging = repo_root / 'Weapon_Compat_Staging'
 packages_dir = repo_root / 'Packages'
 settings_file = repo_root / 'build.yaml'
 packages = (
     (main_staging, 'GunslingerClass.pak'),
     (compat_staging, 'GunslingerClass_5eSpellsCompat.pak'),
+    (di_compat_staging, 'GunslingerClass_DiscordantInstrumentsCompat.pak'),
 )
 
 main_dirs = (
@@ -51,6 +54,10 @@ main_dirs = (
 compat_dirs = (
     Path('Mods/GunslingerClass_5eSpellsCompat'),
     Path('Public/GunslingerClass_5eSpellsCompat'),
+)
+di_compat_dirs = (
+    Path('Mods/GunslingerClass_DiscordantInstrumentsCompat'),
+    Path('Public/GunslingerClass_DiscordantInstrumentsCompat'),
 )
 localization_xml = Path('Localization/English/GunslingerClass.xml')
 content_dir = Path('Public/GunslingerClass/Content')
@@ -268,11 +275,13 @@ def main(argv=None):
 
     reset(main_staging)
     reset(compat_staging)
+    reset(di_compat_staging)
 
     copy_dirs(main_dirs, main_staging)
     converted = stage_localization(args.divine)
     unconverted_banks = stage_content_banks(args.divine)
     copy_dirs(compat_dirs, compat_staging)
+    copy_dirs(di_compat_dirs, di_compat_staging)
     extra_packages = ()
     if args.weapon_compat:
         extra_packages, unconverted_weapons = stage_weapon_compat(args.divine)
@@ -280,6 +289,7 @@ def main(argv=None):
 
     print_tree(main_staging)
     print_tree(compat_staging)
+    print_tree(di_compat_staging)
     for staging, _ in extra_packages:
         print_tree(staging)
 
@@ -305,7 +315,8 @@ def main(argv=None):
             archive = pak.with_suffix('.zip')
             print(f'  {archive} ({archive.stat().st_size:,} bytes)')
         print('\nInstall: copy the .pak files to %LOCALAPPDATA%\\Larian Studios\\Baldur\'s Gate 3\\Mods '
-              'and enable them in the mod manager (compat PAK only if 5e Spells is installed).')
+              'and enable them in the mod manager (5e Spells / Discordant Instruments compat PAKs only with those mods, '
+              'loaded after them and GunslingerClass).')
         if extra_packages:
             print('Weapon-copy add-ons: enable only with their required source mods, '
                   'after GunslingerClass and those mods in the load order.')
@@ -315,7 +326,8 @@ def main(argv=None):
         '\nPack each folder with ConverterApp > PAK / Packages > Create Package '
         '(Version: V18, Baldur\'s Gate 3 Release, Compression: LZ4):\n'
         f'  {main_staging} -> GunslingerClass.pak\n'
-        f'  {compat_staging} -> GunslingerClass_5eSpellsCompat.pak'
+        f'  {compat_staging} -> GunslingerClass_5eSpellsCompat.pak\n'
+        f'  {di_compat_staging} -> GunslingerClass_DiscordantInstrumentsCompat.pak'
     )
     for staging, name in extra_packages:
         print(f'  {staging} -> {name}')
